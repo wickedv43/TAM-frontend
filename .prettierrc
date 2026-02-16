@@ -1,0 +1,46 @@
+{
+  "semi": false,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "printWidth": 150,
+  "jsxBracketSameLine": false,
+  "jsxSingleQuote": false,
+  "proseWrap": "preserve",
+  "htmlWhitespaceSensitivity": "strict",
+  "overrides": [
+    {
+      "files": ["*.jsx", "*.tsx"],
+      "options": {
+        "singleAttributePerLine": true
+      }
+    }
+  ],
+  "plugins": ["@ianvs/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"],
+  "importOrder": [
+    "<THIRD_PARTY_MODULES>",
+    "",
+    "^@/app",
+    "",
+    "^@/screens",
+    "",
+    "^@/widgets",
+    "",
+    "^@/features",
+    "",
+    "^@/entities",
+    "",
+    "^@/shared(?!/(api|lib|ui))",
+    "",
+    "^@/shared/api",
+    "",
+    "^@/shared/lib",
+    "",
+    "^@/shared/ui",
+    "",
+    "^[./]"
+  ]
+}

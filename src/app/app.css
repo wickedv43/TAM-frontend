@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --font-sans: 'Inter', sans-serif;
+  font-family: var(--font-sans);
+
+  color-scheme: light dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-primary: #0187ff;
+  --color-secondary: #95c7f8;
+  --color-vibrant: #41aee9;
+
+  --color-bg: #f1f0f6;
+  --color-surface: #fffffd;
+
+  --color-text-primary: #000000;
+  --color-text-secondary: #808080;
+
+  --color-status-error: #fe3737;
+
+  background: var(--color-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #0187ff;
+    --color-secondary: #95c7f8;
+    --color-vibrant: #41aee9;
+
+    --color-bg: #f1f0f6;
+    --color-surface: #fffffd;
+
+    --color-text-primary: #000000;
+    --color-text-secondary: #808080;
+
+    --color-status-error: #fe3737;
+  }
+}
+
+body {
+  touch-action: manipulation;
+  overflow: hidden;
+
+  height: 100vh;
+  min-height: 100vh;
+  width: 100vw;
+
+  @supports (height: 100svh) {
+    height: 100svh;
+    min-height: 100svh;
+    width: 100svw;
+  }
+}
+
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  overscroll-behavior: none;
+
+  /* disable text selection */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  /* disable touch callout */
+  -webkit-touch-callout: none;
+
+  /* disable tap highlight */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.disable-touch {
+  /* disable all pointer events */
+  pointer-events: none;
+  touch-action: none;
+
+  /* disable text selection */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  /* disable touch callout */
+  -webkit-touch-callout: none;
+
+  /* disable tap highlight */
+  -webkit-tap-highlight-color: transparent;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.telegram-toast {
+  width: fit-content;
+  max-width: 90vw;
+  padding: 8px 14px;
+  border-radius: 100px;
+  /* background: rgba(255, 255, 255, 0.85); */
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 8px rgba(28, 28, 29, 0.1);
+  min-height: unset;
+}
+
+.deal-date-range-input input {
+  text-align: center;
+}
+
+.deal-time-range-slider.range-slider {
+  background: var(--color-secondary);
+}
+
+.deal-time-range-slider .range-slider__range {
+  background: var(--color-primary);
+  opacity: 25%;
+}
+.deal-time-range-slider .range-slider__thumb {
+  background: var(--color-primary);
+}
+
+.deal-time-range-slider {
+  --thumb-size: 14px;
+}
+.deal-time-range-slider .range-slider__thumb:focus-visible {
+  box-shadow: 0 0 0 6px rgba(1, 135, 255, 0.5);
+}
+
+/* Deal calendar — custom design (grid, header with month/year, selected day) */
+.deal-calendar-popper {
+  z-index: 1000;
+}
+.deal-calendar-popper .react-datepicker__triangle {
+  display: none;
+}
+
+/* Deal calendar: use .deal-calendar so styles apply when calendar is in popper (portal). */
+.deal-calendar.react-datepicker {
+  --calendar-selected-bg: var(--color-primary);
+  --calendar-range-bg: rgba(1, 135, 255, 0.5); /* primary 50%, fallback for color-mix */
+  --calendar-range-bg: color-mix(in srgb, var(--color-primary) 50%, transparent);
+  --calendar-header-bg: #fff;
+  --calendar-cell-bg: #f5f5f5;
+  --calendar-outside-month: #b0b0b0;
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.deal-calendar .react-datepicker__header {
+  background: var(--calendar-header-bg);
+  border-bottom: 1px solid #eee;
+  padding: 12px 8px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.deal-calendar .react-datepicker__header--has-time-select {
+  border-top-right-radius: 0;
+}
+
+.deal-calendar .react-datepicker__current-month {
+  display: none;
+}
+
+.deal-calendar .react-datepicker__navigation {
+  top: 14px;
+  transform: none;
+  width: 32px;
+  height: 32px;
+}
+
+.deal-calendar .react-datepicker__navigation-icon::before {
+  border-color: var(--color-text-secondary);
+}
+
+.deal-calendar .react-datepicker__year-dropdown-container--select,
+.deal-calendar .react-datepicker__month-dropdown-container--select {
+  margin: 0 6px;
+}
+
+.deal-calendar .react-datepicker__month-select,
+.deal-calendar .react-datepicker__year-select {
+  background-color: var(--calendar-cell-bg);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.deal-calendar .react-datepicker__year-dropdown,
+.deal-calendar .react-datepicker__month-dropdown {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.deal-calendar .react-datepicker__day-names {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0 6px;
+  margin-bottom: 4px;
+}
+
+.deal-calendar .react-datepicker__day-name {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  width: 100%;
+  line-height: 2.5em;
+  margin: 0;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.deal-calendar .react-datepicker__week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0 6px;
+  margin-bottom: 4px;
+}
+
+.deal-calendar .react-datepicker__week:last-child {
+  margin-bottom: 0;
+}
+
+.deal-calendar .react-datepicker__day,
+.deal-calendar .react-datepicker__time-name {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.deal-calendar .react-datepicker__day--outside-month {
+  color: var(--calendar-outside-month);
+}
+
+.deal-calendar .react-datepicker__day:not(.react-datepicker__day--outside-month):not(.react-datepicker__day--disabled) {
+  background: var(--calendar-cell-bg);
+  color: var(--color-text-primary);
+}
+
+.deal-calendar .react-datepicker__day--selected,
+.deal-calendar .react-datepicker__day--range-start,
+.deal-calendar .react-datepicker__day--range-end,
+.deal-calendar .react-datepicker__day--in-selecting-range {
+  background-color: var(--calendar-selected-bg) !important;
+  color: #fff !important;
+}
+
+.deal-calendar .react-datepicker__day--in-range:not(.react-datepicker__day--range-start):not(.react-datepicker__day--range-end) {
+  background-color: var(--calendar-range-bg) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.deal-calendar--range-incomplete .react-datepicker__day--in-selecting-range {
+  background-color: var(--calendar-cell-bg) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.deal-calendar--range-incomplete .react-datepicker__day--in-selecting-range.deal-calendar__day--range-start {
+  background-color: var(--calendar-selected-bg) !important;
+  color: #fff !important;
+}
+
+.deal-calendar .react-datepicker__day--selected:hover,
+.deal-calendar .react-datepicker__day--range-start:hover,
+.deal-calendar .react-datepicker__day--range-end:hover,
+.deal-calendar .react-datepicker__day--in-selecting-range:hover {
+  filter: brightness(0.9);
+}
+
+.deal-calendar .react-datepicker__day--in-range:not(.react-datepicker__day--range-start):not(.react-datepicker__day--range-end):hover {
+  background-color: var(--calendar-range-bg) !important;
+}
+
+.deal-calendar .react-datepicker__day:not([aria-disabled='true']):hover {
+  background-color: #e8e8e8;
+}
+
+.deal-calendar .react-datepicker__day--outside-month:hover {
+  background: transparent;
+}
+
+.deal-calendar .react-datepicker__month-container {
+  float: none;
+}
+
+.deal-calendar .react-datepicker__month {
+  margin: 8px;
+}
